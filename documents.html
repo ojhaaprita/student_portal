@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Documents</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eaf3f5;
+    color: #263746;
+}
+
+header {
+    background: linear-gradient(120deg,#0755a5,#0878ca);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    margin-bottom: 12px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+h2 {
+    color: #0755a5;
+    margin-bottom: 20px;
+}
+
+.info {
+    background: #eef7fa;
+    padding: 18px;
+    border-radius: 8px;
+    line-height: 1.8;
+}
+
+.documents {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.document-box {
+    background: #eef7fa;
+    padding: 22px;
+    text-align: center;
+    border-radius: 10px;
+    border: 1px solid #dce9ef;
+}
+
+.document-box .emoji {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.document-box h3 {
+    margin-bottom: 12px;
+    font-size: 17px;
+}
+
+.document-box p {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+input[type="file"] {
+    width: 100%;
+    font-size: 12px;
+}
+
+.back {
+    display: inline-block;
+    background: #0755a5;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-bottom: 25px;
+}
+
+@media(max-width:700px) {
+    .documents {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📁 Student Documents</h1>
+    <p>Government Engineering College Siwan</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Student Information</h2>
+
+        <div class="info">
+            <p><strong>Student Name:</strong> Aprita ojha</p>
+            <p><strong>Course:</strong> B.Tech</p>
+            <p><strong>Branch:</strong> Computer Science & Engineering (IoT)</p>
+            <p><strong>Semester:</strong> 3rd Semester</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>My Documents</h2>
+
+        <div class="documents">
+
+            <div class="document-box">
+                <div class="emoji">🪪</div>
+                <h3>College ID Card</h3>
+                <p>Upload your college identity card.</p>
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+
+            <div class="document-box">
+                <div class="emoji">📜</div>
+                <h3>10th Marksheet</h3>
+                <p>Upload your 10th marksheet.</p>
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+
+            <div class="document-box">
+                <div class="emoji">📜</div>
+                <h3>12th Marksheet</h3>
+                <p>Upload your 12th marksheet.</p>
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+
+            <div class="document-box">
+                <div class="emoji">🎓</div>
+                <h3>College Certificate</h3>
+                <p>Upload your college certificate.</p>
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+
+            <div class="document-box">
+                <div class="emoji">📄</div>
+                <h3>Internship Certificate</h3>
+                <p>Upload your internship certificate.</p>
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+
+            <div class="document-box">
+                <div class="emoji">📂</div>
+                <h3>Other Documents</h3>
+                <p>Upload other important documents.</p>
+                <input type="file" accept=".pdf,.jpg,.jpeg,.png">
+            </div>
+
+        </div>
+    </div>
+
+    <a href="student.html" class="back">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

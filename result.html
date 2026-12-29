@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Results</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eaf3f5;
+    color: #263746;
+}
+
+header {
+    background: linear-gradient(120deg,#0755a5,#0878ca);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    margin-bottom: 12px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+h2 {
+    color: #0755a5;
+    margin-bottom: 20px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+}
+
+.info-box {
+    background: #eef7fa;
+    padding: 18px;
+    border-radius: 8px;
+}
+
+.info-box strong {
+    display: block;
+    margin-bottom: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #0755a5;
+    color: white;
+    padding: 14px;
+}
+
+td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.pass {
+    color: green;
+    font-weight: bold;
+}
+
+.summary {
+    background: #eaf7ed;
+    padding: 20px;
+    border-radius: 8px;
+    line-height: 2;
+}
+
+.back {
+    display: inline-block;
+    background: #0755a5;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-bottom: 25px;
+}
+
+@media(max-width:650px) {
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 550px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎓 Student Results</h1>
+    <p>Government Engineering College Siwan</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Student Information</h2>
+
+        <div class="info-grid">
+
+            <div class="info-box">
+                <strong>Student Name</strong>
+                <p>Aprita ojha</p>
+            </div>
+
+            <div class="info-box">
+                <strong>Course</strong>
+                <p>B.Tech</p>
+            </div>
+
+            <div class="info-box">
+                <strong>Branch</strong>
+                <p>Computer Science & Engineering (IoT)</p>
+            </div>
+
+            <div class="info-box">
+                <strong>Semester</strong>
+                <p>3rd Semester</p>
+            </div>
+
+            <div class="info-box">
+                <strong>Roll Number</strong>
+                <p>25155151029</p>
+            </div>
+
+            <div class="info-box">
+                <strong>Session</strong>
+                <p>2025-2029</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Subject Wise Results</h2>
+
+        <table>
+            <tr>
+                <th>Subject</th>
+                <th>Maximum Marks</th>
+                <th>Obtained Marks</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>Mathematics</td>
+                <td>100</td>
+                <td>85</td>
+                <td class="pass">Pass</td>
+            </tr>
+
+            <tr>
+                <td>Programming</td>
+                <td>100</td>
+                <td>90</td>
+                <td class="pass">Pass</td>
+            </tr>
+
+            <tr>
+                <td>Electronics</td>
+                <td>100</td>
+                <td>80</td>
+                <td class="pass">Pass</td>
+            </tr>
+
+            <tr>
+                <td>Physics</td>
+                <td>100</td>
+                <td>88</td>
+                <td class="pass">Pass</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Result Summary</h2>
+
+        <div class="summary">
+            <p><strong>Total Marks:</strong> 400 / 400</p>
+            <p><strong>Obtained Marks:</strong> 343</p>
+            <p><strong>Percentage:</strong> 85.75%</p>
+            <p><strong>Result:</strong> Pass</p>
+        </div>
+    </div>
+
+    <a href="student.html" class="back">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

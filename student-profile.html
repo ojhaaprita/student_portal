@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Profile</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f4f9;
+}
+
+header {
+  background: #183b70;
+  color: white;
+  padding: 22px;
+  font-size: 23px;
+}
+
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+h2 {
+  color: #183b70;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+label {
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+button {
+  background: #183b70;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  margin-top: 25px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+@media(max-width:600px) {
+  .profile {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>Student Profile</header>
+
+<div class="container">
+
+<h2>Personal Information</h2>
+
+<div class="profile">
+
+<div>
+<label>Student Name</label>
+<input type="text" placeholder="Enter your name">
+</div>
+
+<div>
+<label>Registration Number</label>
+<input type="text" placeholder="Enter registration number">
+</div>
+
+<div>
+<label>Roll Number</label>
+<input type="text" placeholder="Enter roll number">
+</div>
+
+<div>
+<label>Email Address</label>
+<input type="email" placeholder="Enter email">
+</div>
+
+<div>
+<label>Course</label>
+<input type="text" placeholder="Enter course">
+</div>
+
+<div>
+<label>Branch</label>
+<input type="text" placeholder="Enter branch">
+</div>
+
+<div>
+<label>Semester</label>
+<select>
+<option>Select Semester</option>
+<option>1st Semester</option>
+<option>2nd Semester</option>
+<option>3rd Semester</option>
+<option>4th Semester</option>
+<option>5th Semester</option>
+<option>6th Semester</option>
+<option>7th Semester</option>
+<option>8th Semester</option>
+</select>
+</div>
+
+<div>
+<label>Mobile Number</label>
+<input type="tel" placeholder="Enter mobile number">
+</div>
+
+</div>
+
+<button onclick="alert('Profile saved!')">
+Save Profile
+</button>
+
+</div>
+
+</body>
+</html>

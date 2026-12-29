@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Examination Details</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eaf3f5;
+    color: #263746;
+}
+
+header {
+    background: linear-gradient(120deg, #0755a5, #0878ca);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.card h2 {
+    color: #0755a5;
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.info-box {
+    background: #eef7fa;
+    padding: 17px;
+    border-radius: 8px;
+}
+
+.info-box strong {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.info-box p {
+    font-size: 14px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #0755a5;
+    color: white;
+    padding: 13px;
+}
+
+td {
+    padding: 13px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.status {
+    color: green;
+    font-weight: bold;
+}
+
+.notice {
+    background: #eef7fa;
+    padding: 18px;
+    border-left: 4px solid #0878ca;
+    border-radius: 5px;
+    line-height: 1.8;
+}
+
+.back-btn {
+    display: inline-block;
+    background: #0755a5;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-bottom: 30px;
+}
+
+.back-btn:hover {
+    background: #003d7a;
+}
+
+@media(max-width: 700px) {
+    .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 550px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Examination Details</h1>
+    <p>Government Engineering College Siwan</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Student Information</h2>
+
+        <div class="info-grid">
+
+            <div class="info-box">
+                <strong>Student Name</strong>
+                <p>Aprita ojha</p>
+            </div>
+
+            <div class="info-box">
+                <strong>Course</strong>
+                <p>B.Tech</p>
+            </div>
+
+            <div class="info-box">
+                <strong>Branch</strong>
+                <p>Computer Science & Engineering (IoT)</p>
+            </div>
+
+            <div class="info-box">
+                <strong>Semester</strong>
+                <p>3rd Semester</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Examination Schedule</h2>
+
+        <table>
+            <tr>
+                <th>Subject</th>
+                <th>Exam Date</th>
+                <th>Time</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>Mathematics</td>
+                <td>10 Jan 2027</td>
+                <td>10 AM</td>
+                <td class="status">Scheduled</td>
+            </tr>
+
+            <tr>
+                <td>Programming</td>
+                <td>12 Jan 2027</td>
+                <td>10 AM</td>
+                <td class="status">Scheduled</td>
+            </tr>
+
+            <tr>
+                <td>Electronics</td>
+                <td>14 Jan 2027</td>
+                <td>10 AM</td>
+                <td class="status">Scheduled</td>
+            </tr>
+
+            <tr>
+                <td>Physics</td>
+                <td>16 Jan 2027</td>
+                <td>10 AM</td>
+                <td class="status">Scheduled</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Examination Notice</h2>
+
+        <div class="notice">
+            <p>1. Students must carry their college ID card.</p>
+            <p>2. Reach the examination hall before the scheduled time.</p>
+            <p>3. Follow all examination rules and regulations.</p>
+            <p>4. Contact your department for examination-related queries.</p>
+        </div>
+    </div>
+
+    <a href="student.html" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

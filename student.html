@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Dashboard | College Portal</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5fb;
+}
+
+header {
+    background: #123b70;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.welcome {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.welcome h2 {
+    color: #123b70;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px 15px;
+    border-radius: 12px;
+    text-align: center;
+    border-bottom: 4px solid #1d65a6;
+    box-shadow: 0 3px 12px #00000010;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.card h3 {
+    color: #123b70;
+}
+
+.card p {
+    color: #555;
+    line-height: 1.5;
+}
+
+.icon {
+    font-size: 35px;
+}
+
+.logout {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 13px 30px;
+    background: #123b70;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+}
+
+@media(max-width: 700px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Student Dashboard</h1>
+    <p>College Management Portal</p>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>Welcome to Student Dashboard 👋</h2>
+        <p>Manage your academic information and college activities in one place.</p>
+        <p><b>Developed By:</b> Aprita Kumari Ojha</p>
+    </div>
+
+    <div class="cards">
+
+        <!-- My Profile -->
+         <a href="student-profile.html">  
+    <div class="card">  
+        <h3>My Profile</h3>  
+    </div>  
+</a>
+        <div class="card">
+            <a href="student-profile.html">
+                <div class="icon">👤</div>
+                <h3>My Profile</h3>
+                <p>View and manage your personal information.</p>
+            </a>
+        </div>
+
+        <!-- My Courses -->
+        <div class="card">
+            <a href="my-courses.html">
+                <div class="icon">📚</div>
+                <h3>My Courses</h3>
+                <p>View your courses and subjects.</p>
+            </a>
+        </div>
+
+        <!-- Attendance -->
+        <div class="card">
+            <a href="attendance.html">
+                <div class="icon">📅</div>
+                <h3>Attendance</h3>
+                <p>Check your attendance details.</p>
+            </a>
+        </div>
+
+        <!-- Fee Details -->
+        <div class="card">
+            <a href="fee-details.html">
+                <div class="icon">💳</div>
+                <h3>Fee Details</h3>
+                <p>View your college fee information.</p>
+            </a>
+        </div>
+
+        <!-- Examination -->
+        <div class="card">
+            <a href="examination.html">
+                <div class="icon">📝</div>
+                <h3>Examination</h3>
+                <p>Check examination information.</p>
+            </a>
+        </div>
+
+        <!-- Notice Board -->
+        <div class="card">
+            <a href="notice-board.html">
+                <div class="icon">📢</div>
+                <h3>Notice Board</h3>
+                <p>Read important college notices.</p>
+            </a>
+        </div>
+
+        <!-- Results -->
+        <div class="card">
+            <a href="results.html">
+                <div class="icon">🎓</div>
+                <h3>My Results</h3>
+                <p>View your semester results.</p>
+            </a>
+        </div>
+
+        <!-- Documents -->
+        <div class="card">
+            <a href="documents.html">
+                <div class="icon">📂</div>
+                <h3>Documents</h3>
+                <p>View your academic documents.</p>
+            </a>
+        </div>
+
+        <!-- Help Support -->
+        <div class="card">
+            <a href="help-support.html">
+                <div class="icon">🆘</div>
+                <h3>Help & Support</h3>
+                <p>Get assistance with portal queries.</p>
+            </a>
+        </div>
+
+    </div>
+
+    <center>
+        <a href="index.html" class="logout">Logout</a>
+    </center>
+
+</div>
+
+<footer>
+    © 2026 College Management Portal | All Rights Reserved
+</footer>
+
+</body>
+</html>

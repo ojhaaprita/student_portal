@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Courses - Student Portal</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5fb;
+}
+
+header {
+    background: #123b70;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.info, .course-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+h2, h3 {
+    color: #123b70;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.subject {
+    padding: 15px;
+    margin: 10px 0;
+    background: #edf4fc;
+    border-radius: 8px;
+}
+
+.back {
+    display: inline-block;
+    padding: 12px 22px;
+    background: #123b70;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+}
+
+@media(max-width:600px) {
+    .details {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 My Courses</h1>
+    <p>Student Course Management Portal</p>
+</header>
+
+<div class="container">
+
+    <div class="info">
+        <h2>Course Information</h2>
+
+        <div class="details">
+            <p><b>Course:</b> B.Tech</p>
+            <p><b>Branch:</b> Computer Science & Engineering (IoT)</p>
+            <p><b>College:</b> Government Engineering College Siwan</p>
+            <p><b>Duration:</b> 4 Years</p>
+        </div>
+    </div>
+
+    <div class="course-card">
+        <h2>Semester Details</h2>
+        <p>Select your semester to view subjects.</p>
+
+        <select id="semester" onchange="showSubjects()">
+            <option value="">Select Semester</option>
+            <option value="1">1st Semester</option>
+            <option value="2">2nd Semester</option>
+            <option value="3">3rd Semester</option>
+            <option value="4">4th Semester</option>
+            <option value="5">5th Semester</option>
+            <option value="6">6th Semester</option>
+            <option value="7">7th Semester</option>
+            <option value="8">8th Semester</option>
+        </select>
+
+        <div id="subjects"></div>
+    </div>
+
+    <a href="student.html" class="back">← Back to Dashboard</a>
+
+</div>
+
+<script>
+function showSubjects() {
+    const semester = document.getElementById("semester").value;
+    const output = document.getElementById("subjects");
+
+    if (!semester) {
+        output.innerHTML = "";
+        return;
+    }
+
+    output.innerHTML = `
+        <h3>Semester ${semester} Subjects</h3>
+        <div class="subject">Subject list will be updated by the college.</div>
+        <p>Please confirm your official subjects with your college.</p>
+    `;
+}
+</script>
+
+</body>
+</html>

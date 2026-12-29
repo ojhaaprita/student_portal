@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Attendance</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef3f8;
+    color: #222;
+}
+
+header {
+    background: #0755a5;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0001;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.summary-box {
+    background: #e5f1ff;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.summary-box h2 {
+    color: #0755a5;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 13px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+th {
+    background: #0755a5;
+    color: white;
+}
+
+.present {
+    color: green;
+    font-weight: bold;
+}
+
+.absent {
+    color: red;
+    font-weight: bold;
+}
+
+button {
+    background: #0755a5;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #003c78;
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 10px;
+    }
+    .card {
+        overflow-x: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Student Attendance</h1>
+    <p>Government Engineering College Siwan</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Attendance Information</h2>
+        <p><b>Student Name:</b> Student</p>
+        <p><b>Course:</b> B.Tech</p>
+        <p><b>Branch:</b> Computer Science & Engineering (IoT)</p>
+        <p><b>Academic Year:</b> 2026-27</p>
+    </div>
+
+    <div class="card">
+        <h2>Attendance Summary</h2>
+
+        <div class="summary">
+
+            <div class="summary-box">
+                <h3>Total Classes</h3>
+                <h2 id="total">100</h2>
+            </div>
+
+            <div class="summary-box">
+                <h3>Present</h3>
+                <h2 id="present">85</h2>
+            </div>
+
+            <div class="summary-box">
+                <h3>Absent</h3>
+                <h2 id="absent">15</h2>
+            </div>
+
+            <div class="summary-box">
+                <h3>Attendance</h3>
+                <h2 id="percentage">85%</h2>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Subject Wise Attendance</h2>
+
+        <table>
+            <tr>
+                <th>Subject</th>
+                <th>Total Classes</th>
+                <th>Present</th>
+                <th>Absent</th>
+                <th>Percentage</th>
+            </tr>
+
+            <tr>
+                <td>Mathematics</td>
+                <td>25</td>
+                <td>22</td>
+                <td>3</td>
+                <td class="present">88%</td>
+            </tr>
+
+            <tr>
+                <td>Programming</td>
+                <td>25</td>
+                <td>23</td>
+                <td>2</td>
+                <td class="present">92%</td>
+            </tr>
+
+            <tr>
+                <td>Electronics</td>
+                <td>25</td>
+                <td>20</td>
+                <td>5</td>
+                <td class="present">80%</td>
+            </tr>
+
+            <tr>
+                <td>Physics</td>
+                <td>25</td>
+                <td>20</td>
+                <td>5</td>
+                <td class="present">80%</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>Attendance Notice</h2>
+        <p>Please maintain the required attendance as per college rules.</p>
+        <p>Contact your department for any attendance-related queries.</p>
+    </div>
+
+    <button onclick="window.location.href='student.html'">
+        ← Back to Dashboard
+    </button>
+
+</div>
+
+</body>
+</html>

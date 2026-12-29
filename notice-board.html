@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Notice Board</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eaf3f5;
+    color: #263746;
+}
+
+header {
+    background: linear-gradient(120deg,#0755a5,#0878ca);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.notice {
+    background: white;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #00000012;
+    border-left: 5px solid #0878ca;
+}
+
+.notice h3 { color: #0755a5; }
+
+.notice p { line-height: 1.6; }
+
+.date { color: #666; font-size: 13px; }
+
+.back {
+    display: inline-block;
+    background: #0755a5;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+    margin: 10px 0 30px;
+}
+
+@media(max-width:600px) {
+    .container { padding: 0 12px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>📢 College Notice Board</h1>
+    <p>Government Engineering College Siwan</p>
+</header>
+
+<div class="container">
+
+    <div class="notice">
+        <h3>📚 Examination Notice</h3>
+        <p>Students are requested to check their examination schedule.</p>
+        <p class="date">Date: 29 December 2026</p>
+    </div>
+
+    <div class="notice">
+        <h3>🎓 Academic Notice</h3>
+        <p>Students should regularly attend classes and complete their assignments.</p>
+        <p class="date">Date: 29 December 2026</p>
+    </div>
+
+    <div class="notice">
+        <h3>📋 Registration Update</h3>
+        <p>Students should check their registration details and contact the department if corrections are needed.</p>
+        <p class="date">Date: 29 December 2026</p>
+    </div>
+
+    <div class="notice">
+        <h3>📢 Important Announcement</h3>
+        <p>Please check the college notice board regularly for new updates.</p>
+        <p class="date">Date: 29 December 2026</p>
+    </div>
+
+    <a href="student.html" class="back">← Back to Dashboard</a>
+
+</div>
+</body>
+</html>

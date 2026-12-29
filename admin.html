@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Management System - Admin</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f5fa;
+    color: #222;
+}
+header {
+    background: #123d80;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    font-size: 25px;
+    font-weight: bold;
+}
+h2 {
+    text-align: center;
+    margin-top: 25px;
+}
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+}
+button {
+    background: #174b9a;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover {
+    background: #0c2e65;
+}
+main {
+    max-width: 950px;
+    margin: auto;
+    padding: 15px;
+}
+.panel {
+    background: white;
+    padding: 20px;
+    margin: 18px 0;
+    border-radius: 9px;
+    box-shadow: 0 2px 8px #0001;
+}
+input, textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+th {
+    background: #e5edfa;
+}
+.delete {
+    background: #c62828;
+}
+#message {
+    text-align: center;
+    font-weight: bold;
+    color: green;
+}
+</style>
+</head>
+<body>
+
+<header>College Management System</header>
+
+<h2>Welcome to Admin Dashboard</h2>
+
+<nav>
+<button onclick="showSection('students')">Manage Students</button>
+<button onclick="showSection('teachers')">Manage Teachers</button>
+<button onclick="showSection('courses')">Manage Courses</button>
+<button onclick="showSection('attendance')">Attendance Report</button>
+<button onclick="showSection('fees')">Fee Management</button>
+<button onclick="showSection('notices')">Notice Management</button>
+</nav>
+
+<main>
+<div class="panel">
+<h3 id="sectionTitle">Admin Panel</h3>
+<p id="sectionInfo">Select any option to view details.</p>
+<p id="message"></p>
+</div>
+
+<section class="panel" id="students">
+<h2>Add New Student</h2>
+<form id="studentForm">
+<input type="text" id="studentName" placeholder="Student Name" required>
+<input type="text" id="studentRoll" placeholder="Roll Number" required>
+<input type="text" id="studentCourse" placeholder="Course Name" required>
+<button type="submit">Add Student</button>
+</form>
+
+<h2>Student Records</h2>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Roll Number</th>
+<th>Course</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="studentRecords"></tbody>
+</table>
+</section>
+
+<section class="panel" id="teachers" hidden>
+<h2>Add New Teacher</h2>
+<form id="teacherForm">
+<input id="teacherName" placeholder="Teacher Name" required>
+<input id="teacherSubject" placeholder="Subject" required>
+<button type="submit">Add Teacher</button>
+</form>
+<table>
+<thead><tr><th>Name</th><th>Subject</th><th>Action</th></tr></thead>
+<tbody id="teacherRecords"></tbody>
+</table>
+</section>
+
+<section class="panel" id="courses" hidden>
+<h2>Add New Course</h2>
+<form id="courseForm">
+<input id="courseName" placeholder="Course Name" required>
+<input id="courseDuration" placeholder="Duration" required>
+<button type="submit">Add Course</button>
+</form>
+<table>
+<thead><tr><th>Course</th><th>Duration</th><th>Action</th></tr></thead>
+<tbody id="courseRecords"></tbody>
+</table>
+</section>
+
+<section class="panel" id="attendance" hidden>
+<h2>Attendance Report</h2>
+<form id="attendanceForm">
+<input id="attendanceRoll" placeholder="Student Roll Number" required>
+<input id="attendanceDate" type="date" required>
+<input id="attendanceStatus" placeholder="Present / Absent" required>
+<button type="submit">Add Attendance</button>
+</form>
+<table>
+<thead><tr><th>Roll Number</th><th>Date</th><th>Status</th></tr></thead>
+<tbody id="attendanceRecords"></tbody>
+</table>
+</section>
+
+<section class="panel" id="fees" hidden>
+<h2>Fee Management</h2>
+<form id="feeForm">
+<input id="feeRoll" placeholder="Student Roll Number" required>
+<input id="feeAmount" type="number" placeholder="Fee Amount" required>
+<input id="feeStatus" placeholder="Paid / Pending" required>
+<button type="submit">Add Fee Record</button>
+</form>
+<table>
+<thead><tr><th>Roll Number</th><th>Amount</th><th>Status</th></tr></thead>
+<tbody id="feeRecords"></tbody>
+</table>
+</section>
+
+<section class="panel" id="notices" hidden>
+<h2>Notice Management</h2>
+<form id="noticeForm">
+<input id="noticeTitle" placeholder="Notice Title" required>
+<textarea id="noticeText" placeholder="Write Notice" required></textarea>
+<button type="submit">Publish Notice</button>
+</form>
+<table>
+<thead><tr><th>Title</th><th>Notice</th><th>Action</th></tr></thead>
+<tbody id="noticeRecords"></tbody>
+</table>
+</section>
+
+<p style="text-align:center">
+<a href="index.html">Logout</a>
+</p>
+</main>
+
+<script>
+function showSection(id) {
+    document.querySelectorAll("main section").forEach(section => {
+        section.hidden = true;
+    });
+
+    document.getElementById(id).hidden = false;
+    document.getElementById("sectionTitle").textContent =
+        document.querySelector(`#${id} h2`).textContent;
+
+    document.getElementById("sectionInfo").textContent =
+        "Manage " + id + " section selected.";
+
+    document.getElementById("message").textContent = "";
+}
+
+function addRow(tableId, values) {
+    const row = document.createElement("tr");
+
+    values.forEach(value => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+    });
+
+    const action = document.createElement("td");
+    const btn = document.createElement("button");
+    btn.textContent = "Delete";
+    btn.className = "delete";
+    btn.onclick = () => row.remove();
+
+    action.appendChild(btn);
+    row.appendChild(action);
+    document.getElementById(tableId).appendChild(row);
+}
+
+document.getElementById("studentForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("studentName").value.trim();
+    const roll = document.getElementById("studentRoll").value.trim();
+    const course = document.getElementById("studentCourse").value.trim();
+
+    if (!name || !roll || !course) {
+        alert("Please fill all details");
+        return;
+    }
+
+    addRow("studentRecords", [name, roll, course]);
+    this.reset();
+    document.getElementById("message").textContent = "Student added successfully!";
+});
+
+document.getElementById("teacherForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    addRow("teacherRecords", [
+        document.getElementById("teacherName").value.trim(),
+        document.getElementById("teacherSubject").value.trim()
+    ]);
+    this.reset();
+});
+
+document.getElementById("courseForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    addRow("courseRecords", [
+        document.getElementById("courseName").value.trim(),
+        document.getElementById("courseDuration").value.trim()
+    ]);
+    this.reset();
+});
+
+document.getElementById("attendanceForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    addRow("attendanceRecords", [
+        document.getElementById("attendanceRoll").value.trim(),
+        document.getElementById("attendanceDate").value,
+        document.getElementById("attendanceStatus").value.trim()
+    ]);
+    this.reset();
+});
+
+document.getElementById("feeForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    addRow("feeRecords", [
+        document.getElementById("feeRoll").value.trim(),
+        document.getElementById("feeAmount").value,
+        document.getElementById("feeStatus").value.trim()
+    ]);
+    this.reset();
+});
+
+document.getElementById("noticeForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    addRow("noticeRecords", [
+        document.getElementById("noticeTitle").value.trim(),
+        document.getElementById("noticeText").value.trim()
+    ]);
+    this.reset();
+});
+</script>
+
+</body>
+</html>

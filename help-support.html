@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help & Support | Student Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #eef4f8;
+    color: #243447;
+}
+
+header {
+    background: linear-gradient(135deg, #0755a5, #087bc1);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #00000012;
+}
+
+h2 {
+    color: #0755a5;
+    margin-bottom: 20px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.contact-box {
+    background: #eaf5fc;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.contact-box h3 {
+    margin-bottom: 12px;
+    color: #0755a5;
+}
+
+.faq {
+    padding: 15px;
+    background: #f3f7fb;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.faq h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.faq p {
+    color: #555;
+    line-height: 1.6;
+}
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd6df;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+button {
+    background: #0755a5;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 18px;
+}
+
+button:hover {
+    background: #003c7b;
+}
+
+.back {
+    display: inline-block;
+    background: #0755a5;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+    margin-bottom: 25px;
+}
+
+footer {
+    background: #0755a5;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+}
+
+#message {
+    color: green;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Help & Support</h1>
+    <p>Government Engineering College Siwan</p>
+    <p>Student Support Portal</p>
+</header>
+
+<div class="container">
+
+<a href="index.html" class="back">← Back to Dashboard</a>
+
+<div class="card">
+    <h2>Contact Support</h2>
+
+    <div class="contact-grid">
+
+        <div class="contact-box">
+            <h3>📧 Email Support</h3>
+            <p>Contact your college support department for assistance.</p>
+        </div>
+
+        <div class="contact-box">
+            <h3>🏫 College Office</h3>
+            <p>Government Engineering College Siwan</p>
+        </div>
+
+        <div class="contact-box">
+            <h3>💻 Technical Support</h3>
+            <p>Get help with login, portal and technical issues.</p>
+        </div>
+
+    </div>
+</div>
+
+<div class="card">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq">
+        <h3>1. How can I update my student profile?</h3>
+        <p>Open Student Profile, update your information and click Save Profile.</p>
+    </div>
+
+    <div class="faq">
+        <h3>2. How can I check my courses?</h3>
+        <p>Go to My Courses from your student dashboard.</p>
+    </div>
+
+    <div class="faq">
+        <h3>3. How can I check attendance?</h3>
+        <p>Open the Attendance section to view subject-wise attendance.</p>
+    </div>
+
+    <div class="faq">
+        <h3>4. How can I check examination details?</h3>
+        <p>Visit the Examination section to view your examination schedule.</p>
+    </div>
+
+    <div class="faq">
+        <h3>5. How can I check my fee details?</h3>
+        <p>Open Fee Details to view your fee information.</p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Submit Your Query</h2>
+
+    <form id="supportForm">
+
+        <label>Student Name</label>
+        <input type="text" id="studentName" placeholder="Enter your name" required>
+
+        <label>Email Address</label>
+        <input type="email" placeholder="Enter your email" required>
+
+        <label>Issue Category</label>
+        <select required>
+            <option value="">Select issue</option>
+            <option>Login Problem</option>
+            <option>Student Profile</option>
+            <option>Course Related</option>
+            <option>Attendance Related</option>
+            <option>Fee Related</option>
+            <option>Examination Related</option>
+            <option>Other</option>
+        </select>
+
+        <label>Describe Your Problem</label>
+        <textarea placeholder="Write your problem here..." required></textarea>
+
+        <button type="submit">Submit Query</button>
+
+        <p id="message"></p>
+
+    </form>
+</div>
+
+</div>
+
+<footer>
+    <p>© 2026 Government Engineering College Siwan</p>
+    <p>Student Management Portal | Help & Support</p>
+</footer>
+
+<script>
+const savedName = localStorage.getItem("studentName");
+
+if (savedName) {
+    document.getElementById("studentName").value = savedName;
+}
+
+document.getElementById("supportForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    document.getElementById("message").textContent =
+    "Your query has been submitted successfully!";
+
+    this.reset();
+
+    if (savedName) {
+        document.getElementById("studentName").value = savedName;
+    }
+});
+</script>
+
+</body>
+</html>
